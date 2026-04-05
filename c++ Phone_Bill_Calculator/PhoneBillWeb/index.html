@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Phone Bill Calculator</title>
+    <!-- Modern Typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="background-animation"></div>
+    <div class="container">
+        <header>
+            <h1>Phone Bill Calculator</h1>
+            <p>Calculate and manage your telecommunication expenses instantly.</p>
+        </header>
+        
+        <main>
+            <!-- Customer Details Section -->
+            <section class="card glass">
+                <h2>Customer Details</h2>
+                <div class="input-group">
+                    <label for="name">Full Name</label>
+                    <input type="text" id="name" placeholder="E.g. Kinshul Gupta" required>
+                </div>
+                <div class="input-group">
+                    <label for="phone">Phone Number</label>
+                    <input type="tel" id="phone" placeholder="E.g. +91 9876543210" required>
+                </div>
+                <div class="input-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" placeholder="E.g. mail@example.com" required>
+                </div>
+                <button id="saveCustomerBtn" class="btn primary">Save Details</button>
+            </section>
+
+            <!-- Bill Calculation Section -->
+            <section class="card glass calculate-section disabled" id="calcSection">
+                <h2>Calculate Bill</h2>
+                <p style="margin-bottom: 1rem; color: var(--text-muted); font-size: 0.9rem;">
+                    Rates: STD ₹0.30/min | ISD ₹2.30/min | Calls ₹5.00/call<br>
+                    (Monthly fixed charge of ₹250.00 will be added automatically)
+                </p>
+                <div class="tabs">
+                    <button class="tab-btn active" data-target="calls">By Calls</button>
+                    <button class="tab-btn" data-target="std">By STD Duration</button>
+                    <button class="tab-btn" data-target="isd">By ISD Duration</button>
+                </div>
+                
+                <div class="tab-content active" id="calls">
+                    <div class="input-group">
+                        <label for="numberOfCalls">Total Number of Calls</label>
+                        <input type="number" id="numberOfCalls" min="0" placeholder="E.g. 50">
+                    </div>
+                    <button id="calcCallsBtn" class="btn secondary">Calculate</button>
+                </div>
+
+                <div class="tab-content" id="std">
+                    <div class="input-group">
+                        <label for="durationSTD">STD Duration (in minutes)</label>
+                        <input type="number" id="durationSTD" min="0" placeholder="E.g. 120">
+                    </div>
+                    <button id="calcSTDBtn" class="btn secondary">Calculate</button>
+                </div>
+
+                <div class="tab-content" id="isd">
+                    <div class="input-group">
+                        <label for="durationISD">ISD Duration (in minutes)</label>
+                        <input type="number" id="durationISD" min="0" placeholder="E.g. 45">
+                    </div>
+                    <button id="calcISDBtn" class="btn secondary">Calculate</button>
+                </div>
+            </section>
+
+            <!-- Receipt Modal/Output -->
+            <section class="card glass receipt hidden" id="receiptSection">
+                <h2>Billing Receipt</h2>
+                <div id="receiptContent" class="receipt-content"></div>
+                <button id="saveBillBtn" class="btn primary mt-4">Save to History</button>
+            </section>
+
+            <!-- Billing History / File Simulation -->
+            <section class="card glass history-section">
+                <div class="history-header">
+                    <h2>Billing History</h2>
+                    <button id="clearHistoryBtn" class="btn text-btn">Clear History</button>
+                </div>
+                <div class="history-actions" style="display: flex; gap: 1rem; margin-bottom: 1.5rem;">
+                    <input type="text" id="downloadSearchInput" placeholder="Enter Name or Phone to download" style="flex: 1; padding: 0.5rem 1rem; border-radius: 6px; border: 1px solid var(--glass-border); background: rgba(15, 23, 42, 0.6); color: var(--text-light);">
+                    <button id="downloadHistoryBtn" class="btn secondary" style="width: auto;">Download Text File</button>
+                </div>
+                <div id="historyContent" class="history-content">
+                    <p class="empty-state">No past bills found.</p>
+                </div>
+            </section>
+        </main>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>

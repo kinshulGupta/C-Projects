@@ -1,0 +1,28 @@
+Billing History for: alexia
+Generated on: 21/03/2026, 23:09:27
+--------------------------------------------------
+
+Record #1
+Date: 21/03/2026, 23:08:45
+Name: alexia
+Phone: 1234567890
+Email: demon@gmail.com
+Basis: Number of Calls (50)
+Total Bill: Rs. 500.00
+--------------------------------------------------
+Record #2
+Date: 21/03/2026, 23:09:11
+Name: alexia
+Phone: 1234567890
+Email: demon@gmail.com
+Basis: Duration of single call STD (122)
+Total Bill: Rs. 286.60
+--------------------------------------------------
+Record #3
+Date: 21/03/2026, 23:09:21
+Name: alexia
+Phone: 1234567890
+Email: demon@gmail.com
+Basis: Duration of single call ISD (55)
+Total Bill: Rs. 376.50
+--------------------------------------------------
